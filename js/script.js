@@ -41,3 +41,24 @@
     campoTeclado.addEventListener('keyup', function(event) {
     registrarLog("[TECLA LIBERADA]Teclado: Evento 'Keyup' disparado!");
   });
+
+  //Evento de Formulário: senvio
+  const meuFormulario = document.getElementById('meu-formulario');
+  const campoInput = document.getElementById('campo-input');
+
+  campoInput.addEventListener('input', function() {
+    registrarLog(`[INPUT]Formulário: Evento 'input' disparado! -> Valor atual: "${campoInput.value}"`);
+  });
+
+ // Evento de Formulário: submit
+ // meuFormulario.addEventListener('submit', function(event) {
+ //  event.preventDefault(); // Evita o envio do formulário
+ //   registrarLog("[SUBMITE]Formulário: Evento 'submit'  disparado!");
+//  });
+
+ //Isso vai "funcionar", mas vai capturar apenas o clique no botão de envio, não o envio do formulario em si. Para capturar o envio do formulário, é melhor usar o evento 'submit' no próprio formulário.
+ const campoEnvio  = document.getElementById('campo-envio');
+ meuFormulario.addEventListener('click', function(evento) {
+    evento.preventDefault(); // Evita o envio do formulário
+    registrarLog("[SUBMIT]Formulário: Evento 'submit' disparado!");
+  });
