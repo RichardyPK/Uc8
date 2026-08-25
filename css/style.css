@@ -1,96 +1,222 @@
+/* Reset básico para evitar diferenças de tamanho entre elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-:root {
---bg-color: #f4f7f6;
---card-bg: #ffffff;
---primary: #3498db;
---text: #2c3e50;
+html,
+body {
+    width: 100%;
+    min-height: 100%;
 }
 
 body {
-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-background-color: var(--bg-color);
-color: var(--text);
-margin: 0;
-padding: 20px;
-display: flex;
-flex-direction: column;
-align-items: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#005f96, #4a0e68f1);
+    padding: 18px;
+    padding-bottom: 105px;
+    overflow-x: hidden;
 }
 
-h1 { 
-margin-bottom: 30px; 
+.container-central {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 18px;
 }
 
-.container {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-gap: 20px;
-width: 100%;
-max-width: 1000px;
+.container-central img {
+    display: block;
+    width: min(370px, 45vw);
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.painel-jogadores {
+    width: min(900px, 100%);
+    min-height: 500px;
+    margin: 0 auto;
+    background: #000;
+    border-radius: 10px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    box-shadow: 0 0 10px #fff;
 }
 
 .card {
-background: var(--card-bg);
-border-radius: 8px;
-padding: 20px;
-box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-display: flex;
-flex-direction: column;
-gap: 15px;
+    width: 100%;
+    min-width: 0;
+    min-height: 180px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card h2 {
-margin: 0 0 10px 0;
-font-size: 1.2rem;
-border-bottom: 2px solid #ecf0f1;
-padding-bottom: 5px;
+/* Funciona com o mouse e também com os eventos touchstart/touchend do JS */
+.card:hover,
+.card.mouse-ativo,
+.card.toque-ativo {
+    transform: scale(1.02);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
 }
 
-button, input[type="submit"] {
-background-color: var(--primary);
-color: white;
-border: none;
-padding: 10px 15px;
-border-radius: 4px;
-cursor: pointer;
-font-weight: bold;
-transition: background 0.2s;
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
 }
 
-button:hover, input[type="submit"]:hover { 
-background-color: #2980b9; 
+.perfil img {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
-input[type="text"] {
-padding: 8px;
-border: 1px solid #bdc3c7;
-border-radius: 4px;
-width: 100%;
-box-sizing: border-box;
+.perfil h3 {
+    font-size: 24px;
+    color: #444;
+    overflow-wrap: anywhere;
 }
 
-.box-teste {
-height: 80px;
-background-color: #e74c3c;
-color: white;
-display: flex;
-align-items: center;
-justify-content: center;
-border-radius: 4px;
-font-weight: bold;
-transition: background 0.3s;
+.perfil p {
+    color: gray;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
 }
 
-#log-painel {
-width: 100%;
-max-width: 1000px;
-background: #2c3e50;
-color: #2ecc71;
-padding: 15px;
-border-radius: 8px;
-margin-top: 25px;
-box-sizing: border-box;
-height: 150px;
-overflow-y: auto;
-font-family: monospace;
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: fixed;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    z-index: 10;
+}
+
+.botoes button {
+    width: min(250px, 45vw);
+    min-height: 56px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    touch-action: manipulation;
+}
+
+.login {
+    background: #a3eed1;
+    color: #000;
+    box-shadow: 0 0 8px #fff;
+}
+
+.register {
+    background: #0a0d10;
+    color: #fff;
+    box-shadow: 0 0 8px #fff;
+}
+
+.botoes button:hover {
+    transform: scale(1.03);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    body {
+        padding: 12px;
+        padding-bottom: 90px;
+    }
+
+    .container-central img {
+        width: min(320px, 75vw);
+    }
+
+    .painel-jogadores {
+        min-height: 0;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .card {
+        min-height: 135px;
+        padding: 15px;
+    }
+
+    .perfil {
+        gap: 12px;
+    }
+
+    .perfil img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .perfil h3 {
+        font-size: 20px;
+    }
+
+    .botoes {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        gap: 10px;
+    }
+
+    .botoes button {
+        width: 50%;
+        min-height: 54px;
+        font-size: 18px;
+    }
+}
+
+/* Smartphone: conteúdo passa para uma única coluna */
+@media (max-width: 560px) {
+    body {
+        padding: 10px;
+        padding-bottom: 82px;
+    }
+
+    .container-central {
+        margin-bottom: 8px;
+    }
+
+    .container-central img {
+        width: min(270px, 82vw);
+    }
+
+    .painel-jogadores {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .card {
+        min-height: 100px;
+        padding: 14px;
+    }
+
+    .perfil h3 {
+        font-size: 18px;
+    }
+
+    .perfil p {
+        font-size: 13px;
+    }
+
+    .botoes button {
+        min-height: 50px;
+        font-size: 16px;
+    }
 }
